@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "698558281011",
+    "project_id": "edtechapp-aca77",
+    "storage_bucket": "edtechapp-aca77.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:698558281011:android:ba702589a9ebb16b02fa46",
+        "android_client_info": {
+          "package_name": "com.example.edtech_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAheI69XwadmVu9tZ3Oo_03tGXEuWgZ-PY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
