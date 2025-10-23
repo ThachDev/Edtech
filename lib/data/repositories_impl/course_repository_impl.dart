@@ -2,7 +2,6 @@ import '../../domain/entities/course_entity.dart';
 import '../../domain/repositories/course_repository.dart';
 import '../datasources/course_remote_datasource.dart';
 
-/// Implementation của Course Repository
 class CourseRepositoryImpl implements CourseRepository {
   final CourseRemoteDataSource remoteDataSource;
 

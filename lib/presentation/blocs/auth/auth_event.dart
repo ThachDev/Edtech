@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 
-/// Abstract class cho tất cả Auth Events
 abstract class AuthEvent extends Equatable {
   const AuthEvent();
 
@@ -8,10 +7,8 @@ abstract class AuthEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-/// Event kiểm tra trạng thái đăng nhập khi khởi động app
 class CheckAuthStatusEvent extends AuthEvent {}
 
-/// Event đăng nhập
 class LoginEvent extends AuthEvent {
   final String email;
   final String password;
@@ -25,7 +22,6 @@ class LoginEvent extends AuthEvent {
   List<Object?> get props => [email, password];
 }
 
-/// Event đăng ký
 class RegisterEvent extends AuthEvent {
   final String email;
   final String password;
@@ -43,5 +39,4 @@ class RegisterEvent extends AuthEvent {
   List<Object?> get props => [email, password, name, role];
 }
 
-/// Event đăng xuất
 class LogoutEvent extends AuthEvent {}

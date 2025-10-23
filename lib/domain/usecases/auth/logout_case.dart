@@ -1,6 +1,6 @@
 import '../../repositories/auth_repository.dart';
 
-/// Use Case cho việc đăng xuất
+
 class LogoutUseCase {
   final AuthRepository repository;
 

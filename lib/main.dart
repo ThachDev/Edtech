@@ -13,41 +13,28 @@ import 'presentation/screens/home/home_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  // Khởi tạo Firebase
   await Firebase.initializeApp();
-
-  // Khởi tạo Dependency Injection
   await di.init();
-
-  runApp(const EduMarketApp());
+  runApp(const EdTechApp());
 }
 
-class EduMarketApp extends StatelessWidget {
-  const EduMarketApp({super.key});
+class EdTechApp extends StatelessWidget {
+  const EdTechApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        // AuthBloc - Quản lý trạng thái xác thực
-        BlocProvider(
-          create: (_) => di.sl<AuthBloc>()..add(CheckAuthStatusEvent()),
-        ),
-        // CourseBloc - Quản lý trạng thái khóa học
-        BlocProvider(
-          create: (_) => di.sl<CourseBloc>(),
-        ),
-
+        BlocProvider(create: (_) => di.sl<AuthBloc>()..add(CheckAuthStatusEvent()),),
+        BlocProvider(create: (_) => di.sl<CourseBloc>()),
       ],
       child: MaterialApp(
-        title: 'EduMarket',
+        title: 'EdTech',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
           useMaterial3: true,
         ),
-        // Route configuration
         initialRoute: '/',
         routes: {
           '/': (context) => const SplashScreen(),
@@ -56,7 +43,6 @@ class EduMarketApp extends StatelessWidget {
           '/home': (context) => const HomeScreen(),
         },
         onGenerateRoute: (settings) {
-          // Dynamic route cho CourseDetail với courseId
           if (settings.name == '/course-detail') {
             final courseId = settings.arguments as String;
             return MaterialPageRoute(

@@ -1,7 +1,6 @@
 import '../../entities/course_entity.dart';
 import '../../repositories/course_repository.dart';
 
-/// Use Case để lấy danh sách khóa học
 class GetCoursesUseCase {
   final CourseRepository repository;
 

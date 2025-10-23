@@ -6,8 +6,6 @@ import '../../../domain/usecases/auth/register_usecase.dart';
 import 'auth_event.dart';
 import 'auth_state.dart';
 
-/// AuthBloc - Quản lý state cho Authentication
-/// Xử lý các event và emit state tương ứng
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final LoginUseCase loginUseCase;
   final RegisterUseCase registerUseCase;
@@ -20,14 +18,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required this.logoutUseCase,
     required this.getCurrentUserUseCase,
   }) : super(AuthInitial()) {
-    // Đăng ký các event handler
     on<CheckAuthStatusEvent>(_onCheckAuthStatus);
     on<LoginEvent>(_onLogin);
     on<RegisterEvent>(_onRegister);
     on<LogoutEvent>(_onLogout);
   }
 
-  /// Xử lý event kiểm tra trạng thái đăng nhập
   Future<void> _onCheckAuthStatus(
       CheckAuthStatusEvent event,
       Emitter<AuthState> emit,
@@ -46,7 +42,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-  /// Xử lý event đăng nhập
   Future<void> _onLogin(
       LoginEvent event,
       Emitter<AuthState> emit,
@@ -64,7 +59,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-  /// Xử lý event đăng ký
   Future<void> _onRegister(
       RegisterEvent event,
       Emitter<AuthState> emit,
@@ -84,7 +78,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-  /// Xử lý event đăng xuất
   Future<void> _onLogout(
       LogoutEvent event,
       Emitter<AuthState> emit,

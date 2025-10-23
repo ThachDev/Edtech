@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-/// Entity đại diện cho Course trong domain layer
+
 class CourseEntity extends Equatable {
   final String id;
   final String title;

@@ -4,7 +4,6 @@ import '../../../domain/usecases/course/getCourse_usecase.dart';
 import 'course_event.dart';
 import 'course_state.dart';
 
-/// CourseBloc - Quản lý state cho Course
 class CourseBloc extends Bloc<CourseEvent, CourseState> {
   final GetCoursesUseCase getCoursesUseCase;
   final GetCourseDetailUseCase getCourseDetailUseCase;
@@ -17,7 +16,6 @@ class CourseBloc extends Bloc<CourseEvent, CourseState> {
     on<LoadCourseDetailEvent>(_onLoadCourseDetail);
   }
 
-  /// Xử lý event load danh sách khóa học
   Future<void> _onLoadCourses(
       LoadCoursesEvent event,
       Emitter<CourseState> emit,
@@ -32,7 +30,6 @@ class CourseBloc extends Bloc<CourseEvent, CourseState> {
     }
   }
 
-  /// Xử lý event load chi tiết khóa học
   Future<void> _onLoadCourseDetail(
       LoadCourseDetailEvent event,
       Emitter<CourseState> emit,

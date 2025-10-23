@@ -1,244 +1,122 @@
-# 📱 EduMarket - Mini Marketplace App cho Sàn Giáo Dục
+# 🎓 **EduTech - Mini Marketplace App (Flutter Internship Test)**
 
-## 🏗️ Kiến trúc dự án
+## 📖 Giới thiệu
+**EduTech** là ứng dụng mô phỏng **sàn giao dịch giáo dục** (Mini Marketplace App), nơi người dùng có thể:
+- Đăng ký tài khoản và đăng nhập bằng Email/Password
+- Xem danh sách khóa học được chia sẻ
+- Xem chi tiết từng khóa học theo thời gian thực
 
-Dự án áp dụng **Clean Architecture + BLoC Pattern**:
+Ứng dụng được phát triển trong khuôn khổ **bài test thực tập sinh Mobile (Flutter)** nhằm thể hiện:
+- Kỹ năng phát triển ứng dụng bằng **Flutter**
+- Áp dụng **Clean Architecture + BLoC pattern**
+- Tích hợp **Firebase (Auth, Firestore)**
 
-```
-lib/
-├── data/                    # Data Layer - Xử lý data sources
-│   ├── datasources/         # Remote/Local data sources
-│   ├── models/              # Data models với serialization
-│   └── repositories_impl/   # Implementation của repositories
-├── domain/                  # Domain Layer - Business logic
-│   ├── entities/            # Business entities
-│   ├── repositories/        # Abstract repositories
-│   └── usecases/            # Use cases (business rules)
-├── presentation/            # Presentation Layer - UI
-│   ├── blocs/               # BLoC state management
-│   ├── screens/             # Các màn hình
-│   └── widgets/             # Reusable widgets
-├── injection_container.dart # Dependency injection
-└── main.dart                # Entry point
-```
+---
 
-## 🚀 Hướng dẫn Setup (Ngày 1)
+## 🚀 **Công nghệ sử dụng**
+| Thành phần | Công nghệ                                         |
+|-------------|---------------------------------------------------|
+| Frontend | Flutter 3.9.x                                     |
+| State Management | Flutter BLoC                                      |
+| Architecture | Clean Architecture (Data – Domain – Presentation) |
+| Backend | Firebase (Auth, Firestore, Storage)               |
+| Dependency Injection | GetIt                                             |
+| Database | Cloud Firestore (Realtime)                        |
 
-### 1. Cài đặt Flutter Dependencies
+---
 
-```bash
-flutter pub get
-```
+## 📋 **Chức năng đã hoàn thành**
 
-### 2. Setup Firebase
-
-#### a. Tạo Firebase Project
-1. Truy cập [Firebase Console](https://console.firebase.google.com/)
-2. Tạo project mới với tên "EduMarket"
-3. Thêm Android app với package name: `com.example.edumarket`
-
-#### b. Download Configuration Files
-1. Download `google-services.json` cho Android
-2. Đặt file vào: `android/app/google-services.json`
-
-#### c. Configure Android
-Thêm vào `android/build.gradle`:
-```gradle
-buildscript {
-    dependencies {
-        classpath 'com.google.gms:google-services:4.3.15'
-    }
-}
-```
-
-Thêm vào `android/app/build.gradle`:
-```gradle
-apply plugin: 'com.google.gms.google-services'
-
-android {
-    defaultConfig {
-        minSdkVersion 21  // Quan trọng cho Firebase
-    }
-}
-```
-
-### 3. Enable Firebase Services
-
-Trong Firebase Console:
-
-#### Authentication
-1. Vào **Authentication** > **Sign-in method**
-2. Enable **Email/Password**
-
-#### Firestore Database
-1. Vào **Firestore Database** > **Create database**
-2. Chọn mode: **Start in test mode** (cho development)
-3. Chọn location gần nhất
-
-#### Storage
-1. Vào **Storage** > **Get started**
-2. Chọn **Start in test mode**
-
-### 4. Tạo Firestore Rules (Tạm thời cho development)
-
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // Users collection
-    match /users/{userId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && request.auth.uid == userId;
-    }
-    
-    // Courses collection
-    match /courses/{courseId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null;
-    }
-  }
-}
-```
-
-### 5. Tạo Sample Data (Optional)
-
-Thêm vài khóa học mẫu vào Firestore collection `courses`:
-
-```json
-{
-  "title": "Flutter Cơ Bản",
-  "description": "Khóa học Flutter từ đầu cho người mới bắt đầu",
-  "price": 999000,
-  "imageUrl": "https://picsum.photos/400/300?random=1",
-  "teacherId": "teacher123",
-  "teacherName": "Nguyễn Văn A",
-  "enrolledCount": 45,
-  "createdAt": ["Firebase Timestamp"]
-}
-```
-
-### 6. Run Application
-
-```bash
-flutter run
-```
-
-## 📋 Chức năng đã hoàn thành
-
-### ✅ Authentication Flow
+### ✅ **Authentication Flow**
 - [x] Đăng ký tài khoản (Email/Password)
-- [x] Đăng nhập
-- [x] Đăng xuất
+- [x] Đăng nhập / Đăng xuất
 - [x] Lưu thông tin user vào Firestore (name, email, role)
-- [x] Auto-check auth status khi khởi động
+- [x] Tự động kiểm tra trạng thái đăng nhập (Auto-check Auth Status)
 
-### ✅ Course Management
-- [x] Hiển thị danh sách khóa học
+### ✅ **Course Management**
+- [x] Hiển thị danh sách khóa học (realtime từ Firestore)
 - [x] Xem chi tiết khóa học
-- [x] Load data từ Firestore realtime
-- [x] Pull to refresh
+- [x] Pull-to-refresh danh sách
+- [x] Dữ liệu cập nhật tự động khi Firestore thay đổi
 
-### ✅ Architecture
-- [x] Clean Architecture structure
+### ✅ **Architecture & Technical**
+- [x] Clean Architecture 3-layer (Data, Domain, Presentation)
 - [x] BLoC pattern cho state management
 - [x] Dependency Injection với GetIt
-- [x] Repository pattern
-- [x] Use Cases
+- [x] Repository + UseCase pattern
+- [x] Giao diện thân thiện, dễ thao tác
 
-## 🎯 Flow của Application
+---
 
+## ⚙️ **Cấu trúc thư mục (Clean Architecture)**
+
+```yaml
+lib:
+  data: # 📦 DATA LAYER
+    datasources:
+      auth_remote_datasource.dart: "Firebase Auth API calls"
+      course_remote_datasource.dart: "Firestore Course API calls"
+    models:
+      user_model.dart: "UserEntity + JSON serialization"
+      course_model.dart: "CourseEntity + JSON serialization"
+    repositories_impl:
+      auth_repository_impl.dart: "Implement AuthRepository"
+      course_repository_impl.dart: "Implement CourseRepository"
+
+  domain: # 🎯 DOMAIN LAYER (Business Logic)
+    entities:
+      user_entity.dart: "User business object"
+      course_entity.dart: "Course business object"
+    repositories:
+      auth_repository.dart: "Abstract Auth contract"
+      course_repository.dart: "Abstract Course contract"
+    usecases:
+      auth:
+        login_usecase.dart: "Login business logic"
+        register_usecase.dart: "Register business logic"
+        logout_usecase.dart: "Logout business logic"
+        get_current_user_usecase.dart: "Get current user"
+      course:
+        get_courses_usecase.dart: "Get courses list logic"
+        get_course_detail_usecase.dart: "Get course detail logic"
+
+  presentation: # 🎨 PRESENTATION LAYER (UI)
+    blocs:
+      auth:
+        auth_bloc.dart: "Auth state management"
+        auth_event.dart: "Auth events"
+        auth_state.dart: "Auth states"
+      course:
+        course_bloc.dart: "Course state management"
+        course_event.dart: "Course events"
+        course_state.dart: "Course states"
+    screens:
+      splash_screen.dart: "Initial loading screen"
+      auth:
+        login_screen.dart: "Login UI"
+        register_screen.dart: "Register UI"
+      home:
+        home_screen.dart: "Course list UI"
+      course:
+        course_detail_screen.dart: "Course detail UI"
+    widgets:
+      course_card.dart: "Reusable course card widget"
+
+  injection_container.dart: "💉 Dependency Injection setup"
+  main.dart: "🚀 App entry point"
 ```
-Splash Screen
-    ↓
-Check Auth Status
-    ├─→ Authenticated → Home Screen
-    └─→ Not Authenticated → Login Screen
-            ↓
-        Register Screen (optional)
-            ↓
-        Home Screen (List Courses)
-            ↓
-        Course Detail Screen
+--- 
+
+## ⚡ Cách cài đặt & chạy
+```bash
+git clone https://github.com/ThachDev/Edtech.git
+cd Edtech
+flutter pub get
+flutter run
 ```
+🔥 Firebase đã được cấu hình sẵn
+Reviewer chỉ cần clone & run, không cần setup thêm.
 
-## 📦 Dependencies chính
-
-- **firebase_core**: Firebase initialization
-- **firebase_auth**: Authentication
-- **cloud_firestore**: Database
-- **firebase_storage**: File storage
-- **flutter_bloc**: State management
-- **get_it**: Dependency injection
-- **dartz**: Functional programming (Either)
-- **equatable**: Value equality
-- **cached_network_image**: Image caching
-
-## 🔄 BLoC Pattern Flow
-
-```
-UI (Widget)
-    ↓ dispatch event
-AuthBloc/CourseBloc
-    ↓ call
-UseCase
-    ↓ call
-Repository
-    ↓ call
-DataSource (Firebase)
-    ↓ return data
-Repository
-    ↓ return Either<Error, Data>
-UseCase
-    ↓ emit state
-BLoC
-    ↓ rebuild
-UI (Widget)
-```
-
-## 🛠️ Testing
-
-### Test đăng ký
-1. Mở app
-2. Click "Chưa có tài khoản? Đăng ký ngay"
-3. Nhập thông tin và chọn vai trò (Student/Teacher)
-4. Click "Đăng ký"
-
-### Test đăng nhập
-1. Nhập email và password đã đăng ký
-2. Click "Đăng nhập"
-
-### Test Course List
-1. Sau khi đăng nhập, xem danh sách khóa học
-2. Pull down để refresh
-3. Click vào một khóa học để xem chi tiết
-
-## 📝 Notes cho Ngày 2
-
-Các tính năng cần thêm:
-- [ ] Chat realtime giữa học viên và giảng viên
-- [ ] Profile management
-- [ ] Course enrollment
-- [ ] Payment integration
-- [ ] Course content (videos, documents)
-- [ ] Reviews and ratings
-- [ ] Search and filter courses
-
-## 🐛 Troubleshooting
-
-### Firebase initialization failed
-- Kiểm tra `google-services.json` đã được đặt đúng vị trí
-- Kiểm tra package name trong Firebase Console khớp với `android/app/build.gradle`
-
-### Build failed - minSdkVersion
-- Đảm bảo `minSdkVersion` >= 21 trong `android/app/build.gradle`
-
-### Firestore permission denied
-- Kiểm tra Firestore Rules đã được cấu hình đúng
-- Đảm bảo user đã đăng nhập (Authentication)
-
-## 📚 Tài liệu tham khảo
-
-- [Flutter Documentation](https://docs.flutter.dev/)
-- [Firebase Flutter Setup](https://firebase.google.com/docs/flutter/setup)
-- [BLoC Pattern](https://bloclibrary.dev/)
-- [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+👨‍💻 Tác giả: Huỳnh Đặng Thiên Thạch
+📧 Email: thachhuynh.dev@gmail.com
+📅 Hoàn thành: Tháng 10 / 2025

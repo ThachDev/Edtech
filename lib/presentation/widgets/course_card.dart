@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../../domain/entities/course_entity.dart';
+import 'package:intl/intl.dart';
 
-/// Widget hiển thị thông tin khóa học dưới dạng card
+
 class CourseCard extends StatelessWidget {
   final CourseEntity course;
   final VoidCallback onTap;
@@ -24,7 +25,6 @@ class CourseCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Course Image
             ClipRRect(
               borderRadius: const BorderRadius.vertical(
                 top: Radius.circular(12),
@@ -49,13 +49,11 @@ class CourseCard extends StatelessWidget {
               ),
             ),
 
-            // Course Info
             Padding(
               padding: const EdgeInsets.all(12.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Title
                   Text(
                     course.title,
                     style: const TextStyle(
@@ -66,8 +64,6 @@ class CourseCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 8),
-
-                  // Teacher
                   Row(
                     children: [
                       const Icon(Icons.person, size: 16, color: Colors.grey),
@@ -87,12 +83,11 @@ class CourseCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
 
-                  // Price and Enrolled Count
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        '${course.price.toStringAsFixed(0)}đ',
+                        '${NumberFormat("#,##0", "vi_VN").format(course.price)} đ',
                         style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,

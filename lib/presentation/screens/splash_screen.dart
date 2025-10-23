@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../blocs/auth/auth_bloc.dart';
 import '../blocs/auth/auth_state.dart';
 
-/// Màn hình Splash - Kiểm tra trạng thái đăng nhập khi khởi động
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
 
@@ -11,7 +10,6 @@ class SplashScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
-        // Navigate dựa trên auth state
         if (state is AuthAuthenticated) {
           Navigator.pushReplacementNamed(context, '/home');
         } else if (state is AuthUnauthenticated) {
@@ -30,7 +28,7 @@ class SplashScreen extends StatelessWidget {
               ),
               SizedBox(height: 24),
               Text(
-                'EduMarket',
+                'EdTech',
                 style: TextStyle(
                   fontSize: 32,
                   fontWeight: FontWeight.bold,

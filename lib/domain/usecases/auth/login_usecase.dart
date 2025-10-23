@@ -1,8 +1,6 @@
 import '../../entities/user_entity.dart';
 import '../../repositories/auth_repository.dart';
 
-/// Use Case cho việc đăng nhập
-/// Mỗi use case đại diện cho 1 business logic cụ thể
 class LoginUseCase {
   final AuthRepository repository;
 

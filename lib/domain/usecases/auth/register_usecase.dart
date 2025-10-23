@@ -1,7 +1,7 @@
 import '../../entities/user_entity.dart';
 import '../../repositories/auth_repository.dart';
 
-/// Use Case cho việc đăng ký tài khoản
+
 class RegisterUseCase {
   final AuthRepository repository;
 

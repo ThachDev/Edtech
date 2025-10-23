@@ -8,7 +8,7 @@ import '../../blocs/course/course_event.dart';
 import '../../blocs/course/course_state.dart';
 import '../../widgets/course_card.dart';
 
-/// Màn hình Home - Hiển thị danh sách khóa học
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -20,7 +20,6 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    // Load danh sách khóa học khi màn hình được tạo
     context.read<CourseBloc>().add(LoadCoursesEvent());
   }
 
@@ -28,9 +27,19 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('EduMarket'),
+        title: InkWell(
+          onTap: () {
+            Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
+          },
+          child: const Text(
+            'EdTech',
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
+          ),
+        ),
         actions: [
-          // Hiển thị thông tin user
           BlocBuilder<AuthBloc, AuthState>(
             builder: (context, state) {
               if (state is AuthAuthenticated) {
@@ -47,7 +56,6 @@ class _HomeScreenState extends State<HomeScreen> {
               return const SizedBox();
             },
           ),
-          // Nút đăng xuất
           IconButton(
             icon: const Icon(Icons.logout),
             onPressed: () {
@@ -124,7 +132,7 @@ class _HomeScreenState extends State<HomeScreen> {
             }
 
             return const Center(
-              child: Text('Kéo xuống để tải khóa học'),
+              child: CircularProgressIndicator(),
             );
           },
         ),

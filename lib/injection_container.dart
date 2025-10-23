@@ -18,11 +18,10 @@ import 'domain/usecases/course/getCourse_usecase.dart';
 import 'presentation/blocs/auth/auth_bloc.dart';
 import 'presentation/blocs/course/course_bloc.dart';
 
-// Service Locator - Quản lý dependency injection
 final sl = GetIt.instance;
 
 Future<void> init() async {
-  // ============ BLoCs ============
+  // BLoCs
   sl.registerFactory(() => AuthBloc(
     loginUseCase: sl(),
     registerUseCase: sl(),
@@ -35,17 +34,17 @@ Future<void> init() async {
     getCourseDetailUseCase: sl(),
   ));
 
-  // ============ Use Cases - Auth ============
+  // Use Cases - Auth
   sl.registerLazySingleton(() => LoginUseCase(sl()));
   sl.registerLazySingleton(() => RegisterUseCase(sl()));
   sl.registerLazySingleton(() => LogoutUseCase(sl()));
   sl.registerLazySingleton(() => GetCurrentUserUseCase(sl()));
 
-  // ============ Use Cases - Course ============
+  // Use Cases - Course
   sl.registerLazySingleton(() => GetCoursesUseCase(sl()));
   sl.registerLazySingleton(() => GetCourseDetailUseCase(sl()));
 
-  // ============ Repositories ============
+  // Repositories
   sl.registerLazySingleton<AuthRepository>(
         () => AuthRepositoryImpl(remoteDataSource: sl()),
   );
@@ -54,7 +53,7 @@ Future<void> init() async {
         () => CourseRepositoryImpl(remoteDataSource: sl()),
   );
 
-  // ============ Data Sources ============
+  //  Data Sources
   sl.registerLazySingleton<AuthRemoteDataSource>(
         () => AuthRemoteDataSourceImpl(
       firebaseAuth: sl(),
@@ -69,7 +68,7 @@ Future<void> init() async {
     ),
   );
 
-  // ============ External Dependencies ============
+  // External Dependencies
   sl.registerLazySingleton(() => FirebaseAuth.instance);
   sl.registerLazySingleton(() => FirebaseFirestore.instance);
   sl.registerLazySingleton(() => FirebaseStorage.instance);

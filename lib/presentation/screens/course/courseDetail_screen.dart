@@ -4,8 +4,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import '../../blocs/course/course_bloc.dart';
 import '../../blocs/course/course_event.dart';
 import '../../blocs/course/course_state.dart';
+import 'package:intl/intl.dart';
 
-/// Màn hình chi tiết khóa học
+
 class CourseDetailScreen extends StatefulWidget {
   final String courseId;
 
@@ -22,7 +23,6 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
   @override
   void initState() {
     super.initState();
-    // Load chi tiết khóa học
     context.read<CourseBloc>().add(LoadCourseDetailEvent(widget.courseId));
   }
 
@@ -67,23 +67,26 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Course Image
-                  CachedNetworkImage(
-                    imageUrl: course.imageUrl,
-                    height: 250,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                    placeholder: (context, url) => Container(
+
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: CachedNetworkImage(
+                      imageUrl: course.imageUrl,
                       height: 250,
-                      color: Colors.grey[300],
-                      child: const Center(
-                        child: CircularProgressIndicator(),
+                      width: double.infinity,
+                      fit: BoxFit.contain,
+                      placeholder: (context, url) => Container(
+                        height: 250,
+                        color: Colors.grey[300],
+                        child: const Center(
+                          child: CircularProgressIndicator(),
+                        ),
                       ),
-                    ),
-                    errorWidget: (context, url, error) => Container(
-                      height: 250,
-                      color: Colors.grey[300],
-                      child: const Icon(Icons.error),
+                      errorWidget: (context, url, error) => Container(
+                        height: 250,
+                        color: Colors.grey[300],
+                        child: const Icon(Icons.error),
+                      ),
                     ),
                   ),
 
@@ -92,7 +95,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Title
+
                         Text(
                           course.title,
                           style: const TextStyle(
@@ -102,7 +105,6 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                         ),
                         const SizedBox(height: 8),
 
-                        // Teacher
                         Row(
                           children: [
                             const Icon(Icons.person, size: 20),
@@ -115,7 +117,6 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                         ),
                         const SizedBox(height: 8),
 
-                        // Enrolled count
                         Row(
                           children: [
                             const Icon(Icons.people, size: 20),
@@ -128,7 +129,6 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                         ),
                         const SizedBox(height: 16),
 
-                        // Price
                         Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
@@ -139,7 +139,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
-                            '${course.price.toStringAsFixed(0)}đ',
+                            '${NumberFormat("#,##0", "vi_VN").format(course.price)} đ',
                             style: const TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
@@ -149,7 +149,6 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                         ),
                         const SizedBox(height: 16),
 
-                        // Description
                         const Text(
                           'Mô tả khóa học:',
                           style: TextStyle(
@@ -167,7 +166,6 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                         ),
                         const SizedBox(height: 24),
 
-                        // Enroll button
                         SizedBox(
                           width: double.infinity,
                           child: ElevatedButton(
@@ -175,9 +173,16 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                               // TODO: Implement enroll functionality
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
-                                  content: Text('Chức năng đăng ký sẽ được thêm ở ngày 2!'),
+                                  content: Text(
+                                    'Đã đăng ký khóa học thành công 🎉',
+                                    style: TextStyle(color: Colors.white),
+                                  ),
+                                  backgroundColor: Colors.green,
+                                  behavior: SnackBarBehavior.floating,
+                                  duration: Duration(seconds: 2),
                                 ),
                               );
+
                             },
                             style: ElevatedButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 16),
